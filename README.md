@@ -90,7 +90,7 @@ Settings → Apps → Calendar → Calendar Accounts → Add Account → Other �
 |---|---|---|
 | `LANGUAGE` | `en` | `en` names (Fajr…) or `tr` (İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı) |
 | `EVENT_MINUTES` | `20` | Length of each prayer event (sunrise is a point in time) |
-| `ALARM_MINUTES` | none | Alert N minutes before each prayer |
+| `ALARM_MINUTES` | none | Alert(s) N minutes before, comma-separated (`1440,30` = 1 day and 30 min before) |
 | `FRIDAY_ONLY` | `0` | `1` = only the Friday prayer (Cuma Namazı) at Öğle time |
 | `INCLUDE_SUNRISE` | `1` | Include the Güneş/Sunrise event |
 | `KEEP_PAST_DAYS` | `14` | How many past days stay in the feed |

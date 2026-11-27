@@ -28,7 +28,7 @@ Configuration comes from environment variables (or a .env file next to this scri
   LANGUAGE                      en | tr          (default en)
   EVENT_MINUTES                 event length      (default 20)
   FRIDAY_ONLY                   1 = only the Friday (Cuma) prayer at Öğle time (default 0)
-  ALARM_MINUTES                 alert N minutes before; empty = no alert (default empty)
+  ALARM_MINUTES                 alert(s) N minutes before, comma-separated, e.g. 1440,30 (default none)
   INCLUDE_SUNRISE               1 | 0            (default 1)
   OUTPUT                        .ics path         (default public/prayer-times.ics)
   CACHE                         cache path        (default data/prayer-times.json)
@@ -298,7 +298,7 @@ def to_utc(day: date, hhmm: str, tz_name: str | None, gmt_offset) -> datetime:
 
 
 def build_ics(cache: dict, *, tz_name: str | None, lang: str, minutes: int,
-              alarm: int | None, include_sunrise: bool, friday_only: bool = False) -> str:
+              alarm: list[int] | None, include_sunrise: bool, friday_only: bool = False) -> str:
     city = cache.get("cityName") or f"City {cache.get('cityId')}"
     if friday_only:
         title = f"Cuma Namazı – {city}" if lang == "tr" else f"Jumu'ah – {city}"
@@ -358,12 +358,12 @@ def build_ics(cache: dict, *, tz_name: str | None, lang: str, minutes: int,
                 "TRANSP:TRANSPARENT",
                 "CATEGORIES:" + ("Prayer" if is_prayer else "Sun"),
             ]
-            if alarm is not None and is_prayer:
+            for before in (alarm or []) if is_prayer else []:
                 lines += [
                     "BEGIN:VALARM",
                     "ACTION:DISPLAY",
                     f"DESCRIPTION:{ics_escape(name)}",
-                    f"TRIGGER:-PT{alarm}M",
+                    f"TRIGGER:-PT{before}M",
                     "END:VALARM",
                 ]
             lines.append("END:VEVENT")
@@ -379,7 +379,8 @@ def settings() -> dict:
         tz_name=env("TIMEZONE"),
         lang=(env("LANGUAGE", "en") or "en").lower(),
         minutes=int(env("EVENT_MINUTES", "20")),
-        alarm=int(alarm) if alarm else None,
+        # one or more alerts, minutes before, comma-separated: "1440,30"
+        alarm=[int(a) for a in alarm.split(",") if a.strip()] if alarm else None,
         include_sunrise=env("INCLUDE_SUNRISE", "1") not in ("0", "false", "no"),
         friday_only=env("FRIDAY_ONLY", "0") not in ("0", "false", "no"),
     )
