@@ -2,56 +2,6 @@
  "cityId": "11910",
  "cityName": "Heusden-Zolder",
  "days": {
-  "2026-11-27": {
-   "asr": "14:24",
-   "dhuhr": "12:31",
-   "fajr": "06:15",
-   "gmtOffset": null,
-   "hijri": "18 Cemaziyelahir 1448",
-   "isha": "18:25",
-   "maghrib": "16:46",
-   "sunrise": "08:07"
-  },
-  "2026-11-28": {
-   "asr": "14:23",
-   "dhuhr": "12:32",
-   "fajr": "06:16",
-   "gmtOffset": null,
-   "hijri": "19 Cemaziyelahir 1448",
-   "isha": "18:24",
-   "maghrib": "16:45",
-   "sunrise": "08:08"
-  },
-  "2026-11-29": {
-   "asr": "14:22",
-   "dhuhr": "12:32",
-   "fajr": "06:17",
-   "gmtOffset": null,
-   "hijri": "20 Cemaziyelahir 1448",
-   "isha": "18:24",
-   "maghrib": "16:44",
-   "sunrise": "08:10"
-  },
-  "2026-11-30": {
-   "asr": "14:22",
-   "dhuhr": "12:32",
-   "fajr": "06:19",
-   "gmtOffset": null,
-   "hijri": "21 Cemaziyelahir 1448",
-   "isha": "18:23",
-   "maghrib": "16:44",
-   "sunrise": "08:11"
-  },
-  "2026-12-01": {
-   "asr": "14:22",
-   "dhuhr": "12:33",
-   "fajr": "06:20",
-   "gmtOffset": null,
-   "hijri": "22 Cemaziyelahir 1448",
-   "isha": "18:23",
-   "maghrib": "16:43",
-   "sunrise": "08:13"
-  },
   "2026-12-02": {
    "asr": "14:21",
    "dhuhr": "12:33",
@@ -453,5 +403,5 @@
    "sunrise": "08:33"
   }
  },
- "updatedAt": "2026-12-11T18:11:08+00:00"
+ "updatedAt": "2026-12-16T13:28:24+00:00"
 }
